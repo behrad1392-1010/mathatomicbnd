@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آزمایشگاه جامع ریاضی | دبیرستان متوسطه اول انرژی اتمی بندرعباس</title>
+  <!-- فونت فارسی وزیرمتن -->
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+  <style>
+    /* تم اصلی: سورمه ای و نارنجی خفن */
+    :root {
+      --navy-dark: #071124;
+      --navy-mid: #0d1d3a;
+      --navy-light: #13284d;
+      --orange: #ff6b00;
+      --orange-bright: #ff8c1a;
+      --orange-soft: #ffa94d;
+      --orange-glow: rgba(255, 107, 0, 0.38);
+      --cyan-glow: rgba(56, 189, 248, 0.22);
+      --surface: rgba(13, 29, 58, 0.78);
+      --surface-solid: #0f2142;
+      --border: rgba(255, 140, 26, 0.28);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --success: #10b981;
+      --danger: #ef4444;
+      --shadow-3d: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 107, 0, 0.14);
+    }
+
+    [data-theme="light"] {
+      --navy-dark: #eef2f7;
+      --navy-mid: #ffffff;
+      --navy-light: #e2e8f0;
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-solid: #ffffff;
+      --border: rgba(255, 107, 0, 0.32);
+      --text: #071124;
+      --muted: #334155;
+      --shadow-3d: 0 14px 30px rgba(7, 17, 36, 0.12), 0 0 12px rgba(255, 107, 0, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+    }
+
+    body {
+      background-color: var(--navy-dark);
+      background-image:
+        radial-gradient(circle at 12% 10%, var(--orange-glow), transparent 36%),
+        radial-gradient(circle at 88% 85%, var(--cyan-glow), transparent 40%),
+        linear-gradient(160deg, var(--navy-dark) 0%, var(--navy-mid) 55%, var(--navy-dark) 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+      padding-bottom: 60px;
+      overflow-x: hidden;
+      perspective: 1200px;
+    }
+
+    /* هدر شیشه ای با لوگوی انرژی اتمی */
+    header {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 2px solid var(--border);
+      padding: 14px 22px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-wrap {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 10px rgba(255, 107, 0, 0.55));
+      animation: floatLogo 4s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(4deg); }
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffa94d, #ff6b00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .xp-pill {
+      background: linear-gradient(135deg, rgba(255, 107, 0, 0.2), rgba(255, 140, 26, 0.08));
+      border: 1px solid var(--orange-bright);
+      color: var(--orange-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 0 14px rgba(255, 107, 0, 0.25);
+    }
+
+    [data-theme="light"] .xp-pill { color: #c2410c; }
+
+    button {
+      background: linear-gradient(135deg, var(--orange), var(--orange-bright));
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 6px 16px rgba(255, 107, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    button:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 24px rgba(255, 107, 0, 0.5);
+      filter: brightness(1.06);
+    }
+
+    button:active { transform: translateY(1px) scale(0.98); }
+
+    button.secondary {
+      background: var(--navy-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    button.success {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.32);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    /* نوار تب های سه بعدی */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      background: var(--surface);
+      padding: 10px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-3d);
+      backdrop-filter: blur(14px);
+    }
+
+    .tab-btn {
+      flex: 1 1 auto;
+      background: transparent;
+      color: var(--muted);
+      box-shadow: none;
+      padding: 11px 14px;
+      border-radius: 12px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 107, 0, 0.12);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--orange), #e85d04);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 20px rgba(255, 107, 0, 0.45);
+    }
+
+    .panel { display: none; }
+    .panel.active {
+      display: block;
+      animation: flipIn 0.35s ease;
+    }
+
+    @keyframes flipIn {
+      from { opacity: 0; transform: translateY(14px) rotateX(6deg); }
+      to { opacity: 1; transform: translateY(0) rotateX(0deg); }
+    }
+
+    /* فیلترهای داخلی کتاب درسی و اثبات ها */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .sub-btn {
+      background: var(--navy-light);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      box-shadow: none;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+
+    .sub-btn.active {
+      background: var(--orange);
+      color: #fff;
+      border-color: var(--orange-soft);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    /* کارت سه بعدی با عمق */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-3d);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transform-style: preserve-3d;
+    }
+
+    .card:hover {
+      transform: translateY(-5px) rotateX(2deg);
+      border-color: var(--orange-bright);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.55), 0 0 26px rgba(255, 107, 0, 0.28);
+    }
+
+    .card h2, .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      color: var(--orange-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    [data-theme="light"] .card h2,
+    [data-theme="light"] .card h3 { color: #c2410c; }
+
+    .tag {
+      display: inline-block;
+      background: rgba(255, 107, 0, 0.16);
+      color: var(--orange-soft);
+      border: 1px solid rgba(255, 140, 26, 0.4);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    [data-theme="light"] .tag { color: #c2410c; }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 9px 12px;
+      margin-top: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(7, 17, 36, 0.65);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    [data-theme="light"] input, [data-theme="light"] select {
+      background: #f8fafc;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.2);
+    }
+
+    .res {
+      margin-top: 12px;
+      padding: 11px 13px;
+      background: rgba(16, 185, 129, 0.14);
+      border-right: 4px solid var(--success);
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+
+    .proof-step {
+      padding: 10px 12px;
+      margin-top: 8px;
+      background: rgba(7, 17, 36, 0.48);
+      border-radius: 10px;
+      border-right: 3px solid var(--orange);
+      font-size: 0.88rem;
+    }
+
+    [data-theme="light"] .proof-step {
+      background: rgba(7, 17, 36, 0.05);
+    }
+
+    /* بخش سوالات */
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--orange), #ffd166);
+      width: 1%;
+      transition: width 0.25s ease;
+    }
+
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: right;
+      margin-top: 10px;
+      background: rgba(7, 17, 36, 0.55);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 500;
+    }
+
+    [data-theme="light"] .quiz-opt { background: #f1f5f9; }
+
+    .quiz-opt:hover {
+      background: rgba(255, 107, 0, 0.18);
+      border-color: var(--orange);
+    }
+
+    .quiz-opt.correct {
+      background: rgba(16, 185, 129, 0.28) !important;
+      border-color: var(--success) !important;
+    }
+
+    .quiz-opt.wrong {
+      background: rgba(239, 68, 68, 0.28) !important;
+      border-color: var(--danger) !important;
+    }
+
+    /* بوم سه بعدی */
+    .canvas-box {
+      width: 100%;
+      max-width: 520px;
+      height: 360px;
+      margin: 14px auto;
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      background: radial-gradient(circle at center, #13284d 0%, #071124 80%);
+      box-shadow: inset 0 0 36px rgba(255, 107, 0, 0.2), 0 14px 32px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    canvas:active { cursor: grabbing; }
+
+    /* جدول لیدربورد */
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; min-width: 440px; font-size: 0.9rem; }
+    th, td { padding: 11px; text-align: right; border-bottom: 1px solid var(--border); }
+    th { background: rgba(255, 107, 0, 0.14); color: var(--orange-soft); }
+    [data-theme="light"] th { color: #c2410c; }
+
+    /* پیام شناور به جای alert */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      background: var(--navy-mid);
+      border: 1px solid var(--orange);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-3d);
+      z-index: 999;
+      display: none;
+      font-size: 0.88rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 34px;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <!-- لوگوی SVG دبیرستان متوسطه اول انرژی اتمی بندرعباس -->
+    <div class="logo-wrap" title="دبیرستان متوسطه اول انرژی اتمی بندرعباس">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="atomGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffa94d"/>
+            <stop offset="100%" stop-color="#ff6b00"/>
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="46" fill="#071124" stroke="url(#atomGrad)" stroke-width="3"/>
+        <ellipse cx="50" cy="50" rx="34" ry="13" stroke="#ff8c1a" stroke-width="2.5" transform="rotate(0 50 50)"/>
+        <ellipse cx="50" cy="50" rx="34" ry="13" stroke="#38bdf8" stroke-width="2.2" transform="rotate(60 50 50)"/>
+        <ellipse cx="50" cy="50" rx="34" ry="13" stroke="#ffa94d" stroke-width="2.2" transform="rotate(120 50 50)"/>
+        <circle cx="50" cy="50" r="10" fill="url(#atomGrad)"/>
+        <text x="50" y="55" text-anchor="middle" fill="#071124" font-size="13" font-weight="900">Σ</text>
+        <circle cx="84" cy="50" r="3.5" fill="#fff"/>
+        <circle cx="33" cy="21" r="3.5" fill="#38bdf8"/>
+        <circle cx="33" cy="79" r="3.5" fill="#ffa94d"/>
+      </svg>
+    </div>
+    <div>
+      <h1>آزمایشگاه جامع ریاضی | انرژی اتمی بندرعباس</h1>
+      <p>ساخته‌شده توسط سعید اعرابیان • ویژه جشنواره نوجوان خوارزمی</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <span class="xp-pill" id="xpDisplay">⭐ 0 XP</span>
+    <span class="xp-pill" id="streakDisplay">🔥 زنجیره: 0</span>
+    <button class="secondary" onclick="toggleTheme()">🌙 تم</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- نوار ۵ تب اصلی -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('textbook', this)">📘 کتاب درسی (هفتم، هشتم، نهم)</button>
+    <button class="tab-btn" onclick="openTab('proofs', this)">📐 اثبات‌های ریاضی</button>
+    <button class="tab-btn" onclick="openTab('lab3d', this)">🧊 آزمایشگاه سه‌بعدی</button>
+    <button class="tab-btn" onclick="openTab('arena', this)">⚔️ بانک سوالات (۱۰۰ سوال)</button>
+    <button class="tab-btn" onclick="openTab('leaderboard', this)">🏆 لیدربورد و پروفایل</button>
+  </div>
+
+  <!-- تب ۱: کتاب درسی کامل (هفتم، هشتم، نهم) -->
+  <div id="textbook" class="panel active">
+    <div class="sub-tabs">
+      <button class="sub-btn active" onclick="filterGrade('all', this)">همه پایه‌ها</button>
+      <button class="sub-btn" onclick="filterGrade('g7', this)">پایه هفتم</button>
+      <button class="sub-btn" onclick="filterGrade('g8', this)">پایه هشتم</button>
+      <button class="sub-btn" onclick="filterGrade('g9', this)">پایه نهم</button>
+    </div>
+
+    <div class="grid" id="textbookGrid">
+      <!-- هفتم -->
+      <div class="card" data-grade="g7">
+        <span class="tag">هفتم • فصل ۵</span>
+        <h3>ب.م.م، ک.م.م و عدد اول</h3>
+        <label>عدد اول</label><input type="number" id="g7a" value="24">
+        <label>عدد دوم</label><input type="number" id="g7b" value="36">
+        <button style="margin-top:10px;width:100%;" onclick="calcG7Gcd()">محاسبه</button>
+        <div class="res" id="resG7Gcd">ب.م.م: 12 | ک.م.م: 72</div>
+      </div>
+
+      <div class="card" data-grade="g7">
+        <span class="tag">هفتم • فصل ۲ و ۳</span>
+        <h3>اعداد صحیح و معادله (ax + b = c)</h3>
+        <label>ضریب a</label><input type="number" id="g7ea" value="3">
+        <label>عدد b</label><input type="number" id="g7eb" value="-5">
+        <label>حاصل c</label><input type="number" id="g7ec" value="10">
+        <button style="margin-top:10px;width:100%;" onclick="calcG7Eq()">حل معادله</button>
+        <div class="res" id="resG7Eq">x = 5</div>
+      </div>
+
+      <div class="card" data-grade="g7">
+        <span class="tag">هفتم • فصل ۴ و ۶</span>
+        <h3>متمم، مکمل و حجم منشور/استوانه</h3>
+        <label>زاویه (درجه) / شعاع استوانه (r)</label><input type="number" id="g7ang" value="35">
+        <label>ارتفاع استوانه (h)</label><input type="number" id="g7h" value="10">
+        <button style="margin-top:10px;width:100%;" onclick="calcG7Geo()">محاسبه</button>
+        <div class="res" id="resG7Geo">متمم: 55° | مکمل: 145°</div>
+      </div>
+
+      <div class="card" data-grade="g7">
+        <span class="tag">هفتم • فصل ۷، ۸ و ۹</span>
+        <h3>توان، جذر، بردار و میانگین آمار</h3>
+        <label>پایه (a) و توان (n)</label>
+        <div style="display:flex;gap:6px;">
+          <input type="number" id="g7powA" value="2" placeholder="پایه">
+          <input type="number" id="g7powN" value="5" placeholder="توان">
+        </div>
+        <label>لیست اعداد با کاما (برای میانگین)</label><input type="text" id="g7stats" value="18, 19, 20, 17">
+        <button style="margin-top:10px;width:100%;" onclick="calcG7Extra()">محاسبه</button>
+        <div class="res" id="resG7Extra">2⁵ = 32 | میانگین: 18.5</div>
+      </div>
+
+      <!-- هشتم -->
+      <div class="card" data-grade="g8">
+        <span class="tag">هشتم • فصل ۶</span>
+        <h3>مثلث و قضیه فیثاغورس</h3>
+        <label>ضلع قائمه اول (a)</label><input type="number" id="g8a" value="5">
+        <label>ضلع قائمه دوم (b)</label><input type="number" id="g8b" value="12">
+        <button style="margin-top:10px;width:100%;" onclick="calcG8Pyth()">محاسبه وتر و مساحت</button>
+        <div class="res" id="resG8Pyth">وتر: 13 | مساحت: 30</div>
+      </div>
+
+      <div class="card" data-grade="g8">
+        <span class="tag">هشتم • فصل ۳</span>
+        <h3>چندضلعی منتظم و زوایا</h3>
+        <label>تعداد اضلاع (n)</label><input type="number" id="g8n" value="8" min="3">
+        <button style="margin-top:10px;width:100%;" onclick="calcG8Poly()">محاسبه زوایا و قطرها</button>
+        <div class="res" id="resG8Poly">مجموع: 1080° | هر زاویه: 135°</div>
+      </div>
+
+      <div class="card" data-grade="g8">
+        <span class="tag">هشتم • فصل ۹</span>
+        <h3>دایره: طول کمان و مساحت قطاع</h3>
+        <label>شعاع دایره (r)</label><input type="number" id="g8r" value="10">
+        <label>زاویه مرکزی (درجه)</label><input type="number" id="g8deg" value="90">
+        <button style="margin-top:10px;width:100%;" onclick="calcG8Circle()">محاسبه قطاع</button>
+        <div class="res" id="resG8Circle">طول کمان: 15.71 | مساحت قطاع: 78.54</div>
+      </div>
+
+      <div class="card" data-grade="g8">
+        <span class="tag">هشتم • فصل ۱ و ۸</span>
+        <h3>اعداد گویا و احتمال دو تاس</h3>
+        <label>کسر اول (صورت/مخرج) و جمع با دومی</label>
+        <div style="display:flex;gap:6px;">
+          <input type="text" id="g8f1" value="1/2">
+          <input type="text" id="g8f2" value="1/3">
+        </div>
+        <button style="margin-top:10px;width:100%;" onclick="calcG8Prob()">جمع کسر + شبیه‌سازی تاس</button>
+        <div class="res" id="resG8Prob">حاصل جمع: 5/6</div>
+      </div>
+
+      <!-- نهم -->
+      <div class="card" data-grade="g9">
+        <span class="tag">نهم • فصل ۱</span>
+        <h3>مجموعه‌ها (اجتماع، اشتراک، تفاضل)</h3>
+        <label>مجموعه A (با کاما)</label><input type="text" id="g9A" value="1,2,3,4">
+        <label>مجموعه B (با کاما)</label><input type="text" id="g9B" value="3,4,5,6">
+        <button style="margin-top:10px;width:100%;" onclick="calcG9Sets()">محاسبه عملیات</button>
+        <div class="res" id="resG9Sets">نتیجه اینجا نمایش داده می‌شود.</div>
+      </div>
+
+      <div class="card" data-grade="g9">
+        <span class="tag">نهم • فصل ۵ و ۶</span>
+        <h3>معادله خط و معادله درجه ۲ (دلتا)</h3>
+        <label>ضریب a, b, c (در ax² + bx + c = 0)</label>
+        <div style="display:flex;gap:6px;">
+          <input type="number" id="g9qa" value="1">
+          <input type="number" id="g9qb" value="-5">
+          <input type="number" id="g9qc" value="6">
+        </div>
+        <button style="margin-top:10px;width:100%;" onclick="calcG9Quad()">حل معادله</button>
+        <div class="res" id="resG9Quad">Δ = 1 | x₁ = 3 , x₂ = 2</div>
+      </div>
+
+      <div class="card" data-grade="g9">
+        <span class="tag">نهم • فصل ۲ و ۸</span>
+        <h3>قدرمطلق و حجم کره / مخروط</h3>
+        <label>شعاع (r)</label><input type="number" id="g9r" value="3">
+        <label>ارتفاع مخروط (h)</label><input type="number" id="g9h" value="7">
+        <button style="margin-top:10px;width:100%;" onclick="calcG9Vol()">محاسبه حجم و مساحت</button>
+        <div class="res" id="resG9Vol">حجم کره: 113.1 | حجم مخروط: 65.97</div>
+      </div>
+
+      <div class="card" data-grade="g9">
+        <span class="tag">نهم • فصل ۵</span>
+        <h3>اتحادها و عبارت‌های جبری</h3>
+        <label>مقدار a و b</label>
+        <div style="display:flex;gap:6px;">
+          <input type="number" id="g9idA" value="5">
+          <input type="number" id="g9idB" value="3">
+        </div>
+        <button style="margin-top:10px;width:100%;" onclick="calcG9Id()">محاسبه مربع و مزدوج</button>
+        <div class="res" id="resG9Id">(a+b)² = 64 | (a-b)² = 4 | a²-b² = 16</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- تب ۲: اثبات های کامل ریاضی -->
+  <div id="proofs" class="panel">
+    <div class="grid">
+      <div class="card">
+        <span class="tag">هشتم • هندسه</span>
+        <h3>۱. قضیه فیثاغورس (اثبات هندسی)</h3>
+        <div class="proof-step">۱. یک مربع بزرگ به ضلع (a + b) رسم می‌کنیم.</div>
+        <div class="proof-step">۲. داخل آن ۴ مثلث قائم‌الزاویه هم‌نهشت و یک مربع مرکزی به ضلع c می‌گذاریم.</div>
+        <div class="proof-step">۳. مساحت کل: (a + b)² = c² + 4(½ab).</div>
+        <div class="proof-step">۴. ساده می‌کنیم: a² + 2ab + b² = c² + 2ab ⟹ <b>a² + b² = c²</b>.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag">پیشرفته • هندسه</span>
+        <h3>۲. فرمول هرون (مساحت مثلث با سه ضلع)</h3>
+        <div class="proof-step">۱. نصف محیط را تعریف می‌کنیم: s = (a + b + c) ÷ 2.</div>
+        <div class="proof-step">۲. با رسم ارتفاع h روی ضلع c، دو مثلث قائم‌الزاویه ساخته می‌شود: h² = a² - x² = b² - (c - x)².</div>
+        <div class="proof-step">۳. مقدار x را به دست آورده و در h² می‌گذاریم تا با اتحاد مزدوج تجزیه شود.</div>
+        <div class="proof-step">۴. نتیجه نهایی: <b>S = √[s(s - a)(s - b)(s - c)]</b>.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag">هفتم و هشتم</span>
+        <h3>۳. قضیه زاویه خارجی مثلث</h3>
+        <div class="proof-step">۱. مجموع سه زاویه داخلی مثلث برابر است با: A + B + C = 180°.</div>
+        <div class="proof-step">۲. زاویه خارجی کنار C (مثلاً D) مکمل C است: D + C = 180°.</div>
+        <div class="proof-step">۳. با مقایسه دو معادله: A + B + C = D + C.</div>
+        <div class="proof-step">۴. حذف C از دو طرف: <b>D = A + B</b> (برابر مجموع دو زاویه داخلی غیرمجاور).</div>
+      </div>
+
+      <div class="card">
+        <span class="tag">هفتم • استدلال</span>
+        <h3>۴. مجموع زوایای داخلی مثلث و n-ضلعی</h3>
+        <div class="proof-step">۱. از رأس بالای مثلث خطی موازی با قاعده رسم می‌کنیم.</div>
+        <div class="proof-step">۲. زوایای متبادل داخلی با دو زاویه پایین برابر می‌شوند و هر سه روی خط راست‌اند: <b>180°</b>.</div>
+        <div class="proof-step">۳. یک n-ضلعی از یک رأس به (n - 2) مثلث تقسیم می‌شود.</div>
+        <div class="proof-step">۴. پس مجموع زوایای داخلی: <b>(n - 2) × 180°</b>.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag">هفتم و پیشرفته</span>
+        <h3>۵. فرمول گاوس (جمع اعداد 1 تا n)</h3>
+        <div class="proof-step">۱. می‌نویسیم: S = 1 + 2 + ... + n.</div>
+        <div class="proof-step">۲. برعکس زیرش می‌نویسیم: S = n + (n - 1) + ... + 1.</div>
+        <div class="proof-step">۳. ستونی جمع می‌کنیم: 2S = n(n + 1).</div>
+        <div class="proof-step">۴. تقسیم بر ۲: <b>S = n(n + 1) ÷ 2</b>.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag">نهم • برهان خلف</span>
+        <h3>۶. گنگ بودن رادیکال 2 (√2)</h3>
+        <div class="proof-step">۱. فرض خلف: √2 = p/q (ساده‌شده، ب.م.م(p, q) = 1).</div>
+        <div class="proof-step">۲. به توان ۲: 2q² = p² پس p زوج است (p = 2k).</div>
+        <div class="proof-step">۳. جایگذاری: 2q² = 4k² ⟹ q² = 2k² پس q هم زوج است!</div>
+        <div class="proof-step">۴. تناقض با ساده‌بودن کسر، پس √2 عددی <b>گنگ</b> است.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag">نهم • هندسه</span>
+        <h3>۷. قضیه تالس</h3>
+        <div class="proof-step">۱. خط DE را موازی با ضلع BC مثلث ABC رسم می‌کنیم.</div>
+        <div class="proof-step">۲. مثلث‌های ADE و ABC دارای زوایای متناظر برابرند (تشابه AA).</div>
+        <div class="proof-step">۳. نسبت اضلاع متناظر برابر است: AD/AB = AE/AC = DE/BC.</div>
+        <div class="proof-step">۴. بنابراین در شکل‌های مشابه: <b>AD/DB = AE/EC</b>.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag">نهم • جبر و هندسه</span>
+        <h3>۸. اتحاد مربع دو جمله‌ای</h3>
+        <div class="proof-step">۱. روش جبری: (a + b)(a + b) = a² + ab + ba + b².</div>
+        <div class="proof-step">۲. روش هندسی: مربع به ضلع (a + b) از دو مربع a² و b² و دو مستطیل ab تشکیل شده.</div>
+        <div class="proof-step">۳. نتیجه: <b>(a + b)² = a² + 2ab + b²</b>.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag">فراتر از کتاب • اقلیدس</span>
+        <h3>۹. بی‌نهایت بودن اعداد اول</h3>
+        <div class="proof-step">۱. فرض خلف: فقط تعدادی محدود عدد اول داریم: p₁, p₂, ..., pₙ.</div>
+        <div class="proof-step">۲. عدد جدیدی می‌سازیم: N = (p₁ × p₂ × ... × pₙ) + 1.</div>
+        <div class="proof-step">۳. باقی‌مانده تقسیم N بر هر pᵢ برابر 1 است (بخش‌پذیر نیست).</div>
+        <div class="proof-step">۴. پس N یا خودش اول است یا عامل اول جدیدی دارد (تناقض!).</div>
+      </div>
+
+      <div class="card">
+        <span class="tag">فراتر از کتاب • نامساوی</span>
+        <h3>۱۰. نامساوی AM-GM (میانگین حسابی و هندسی)</h3>
+        <div class="proof-step">۱. برای هر دو عدد نامنفی a و b داریم: (√a - √b)² ≥ 0.</div>
+        <div class="proof-step">۲. بسط می‌دهیم: a - 2√(ab) + b ≥ 0.</div>
+        <div class="proof-step">۳. جابه‌جایی و تقسیم بر ۲: <b>(a + b) ÷ 2 ≥ √(ab)</b>.</div>
+        <div class="proof-step">۴. تساوی فقط زمانی رخ می‌دهد که <b>a = b</b> باشد.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- تب ۳: آزمایشگاه سه بعدی -->
+  <div id="lab3d" class="panel">
+    <div class="card" style="text-align:center;">
+      <h2 style="justify-content:center;">آزمایشگاه هندسه فضایی سه‌بعدی (با موس یا انگشت بچرخانید)</h2>
+      <div class="sub-tabs" style="justify-content:center;margin-top:10px;">
+        <button class="sub-btn active" onclick="setShape('cube', this)">مکعب</button>
+        <button class="sub-btn" onclick="setShape('pyramid', this)">هرم مربع‌القاعده</button>
+        <button class="sub-btn" onclick="setShape('prism', this)">منشور مثلثی</button>
+        <button class="sub-btn" onclick="setShape('octa', this)">هشت‌وجهی</button>
+      </div>
+      <div class="canvas-box">
+        <canvas id="canvas3d"></canvas>
+      </div>
+      <div class="res" id="shapeInfo" style="max-width:520px;margin:10px auto;">
+        <b>مکعب:</b> ۶ وجه مربع، ۱۲ یال، ۸ رأس | حجم: <b>a³</b> | مساحت کل: <b>6a²</b>
+      </div>
+    </div>
+  </div>
+
+  <!-- تب ۴: بانک سوالات 100 تایی -->
+  <div id="arena" class="panel">
+    <div class="card">
+      <div class="quiz-meta">
+        <h2 style="margin:0;">⚔️ بانک سوالات جامع و تیزهوشان (۱۰۰ سوال)</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="levelFilter" style="width:auto;min-width:165px;" onchange="loadQuestions()">
+            <option value="همه">همه سطوح (100 سوال)</option>
+            <option value="هفتم">پایه هفتم (25 سوال)</option>
+            <option value="هشتم">پایه هشتم (25 سوال)</option>
+            <option value="نهم">پایه نهم (25 سوال)</option>
+            <option value="تیزهوشان">تیزهوشان و المپیاد (25 سوال)</option>
+          </select>
+          <button class="secondary" onclick="shuffleQuestions()">🔀 تصادفی</button>
+        </div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="qProgress"></div></div>
+      <div id="quizBox">در حال آماده‌سازی سوالات...</div>
+      <div id="quizFeedback" style="margin-top:12px;"></div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+        <button class="secondary" onclick="prevQuestion()">➡️ سوال قبلی</button>
+        <button onclick="nextQuestion()">سوال بعدی ⬅️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- تب ۵: لیدربورد و پروفایل -->
+  <div id="leaderboard" class="panel">
+    <div class="card">
+      <h2>🏆 لیدربورد و ذخیره امتیاز (شبیه‌سازی بک‌اند لوکال)</h2>
+      <div class="grid" style="margin-bottom:14px;">
+        <div>
+          <label>نام و نام خانوادگی</label>
+          <input type="text" id="playerName" placeholder="مثلاً: محمد حسینی">
+        </div>
+        <div>
+          <label>پایه تحصیلی</label>
+          <select id="playerGrade">
+            <option>هفتم</option>
+            <option selected>هشتم</option>
+            <option>نهم</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="success" onclick="submitScore()">💾 ثبت امتیاز در جدول</button>
+        <button class="secondary" onclick="exportReport()">📥 دانلود کارنامه (JSON)</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>رتبه</th><th>نام دانش‌آموز</th><th>پایه</th><th>امتیاز XP</th><th>تاریخ</th></tr>
+          </thead>
+          <tbody id="boardBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  ساخته‌شده با افتخار توسط <b>سعید اعرابیان</b> | دبیرستان متوسطه اول انرژی اتمی بندرعباس
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  // تنظیمات پایه و امتیاز
+  let xp = Number(localStorage.getItem('math_xp_saeed') || 0);
+  let streak = 0;
+  let answeredCount = Number(localStorage.getItem('math_ans_count') || 0);
+
+  const DEFAULT_BOARD = [
+    { name: "سعید اعرابیان", grade: "هشتم", xp: 620, date: "1405/10/09" },
+    { name: "امیرعلی رضایی", grade: "نهم", xp: 480, date: "1405/10/08" },
+    { name: "مهدی کریمی", grade: "هفتم", xp: 340, date: "1405/10/07" }
+  ];
+
+  function showToast(txt) {
+    const el = document.getElementById('toast');
+    el.innerText = txt;
+    el.style.display = 'block';
+    setTimeout(() => el.style.display = 'none', 2800);
+  }
+
+  function updateStatsUI() {
+    document.getElementById('xpDisplay').innerText = `⭐ ${xp} XP`;
+    document.getElementById('streakDisplay').innerText = `🔥 زنجیره: ${streak}`;
+  }
+  updateStatsUI();
+
+  function addXP(val) {
+    xp += val;
+    localStorage.setItem('math_xp_saeed', xp);
+    updateStatsUI();
+  }
+
+  function toggleTheme() {
+    const h = document.documentElement;
+    h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  }
+
+  function openTab(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    if (id === 'lab3d') { resizeCanvas(); drawShape(); }
+    if (id === 'leaderboard') renderLeaderboard();
+  }
+
+  function filterGrade(g, btn) {
+    btn.parentElement.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#textbookGrid .card').forEach(c => {
+      c.style.display = (g === 'all' || c.dataset.grade === g) ? 'block' : 'none';
+    });
+  }
+
+  // توابع ماشین حساب کتاب درسی
+  function gcd(a, b) { a = Math.abs(Math.floor(a)); b = Math.abs(Math.floor(b)); while (b) { [a, b] = [b, a % b]; } return a; }
+  function isPrime(n) { n = Math.floor(n); if (n < 2) return false; for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; }
+
+  function calcG7Gcd() {
+    const a = Number(document.getElementById('g7a').value);
+    const b = Number(document.getElementById('g7b').value);
+    const g = gcd(a, b);
+    const l = (a && b) ? Math.abs(a * b) / g : 0;
+    document.getElementById('resG7Gcd').innerHTML = `ب.م.م: <b>${g}</b> | ک.م.م: <b>${l}</b><br>عدد اول (${a}): ${isPrime(a) ? 'بله ✅' : 'خیر ❌'}`;
+  }
+
+  function calcG7Eq() {
+    const a = Number(document.getElementById('g7ea').value);
+    const b = Number(document.getElementById('g7eb').value);
+    const c = Number(document.getElementById('g7ec').value);
+    if (a === 0) { document.getElementById('resG7Eq').innerText = 'ضریب a نمی‌تواند صفر باشد.'; return; }
+    document.getElementById('resG7Eq').innerHTML = `پاسخ معادله: <b>x = ${((c - b) / a).toFixed(2)}</b>`;
+  }
+
+  function calcG7Geo() {
+    const ang = Number(document.getElementById('g7ang').value);
+    const h = Number(document.getElementById('g7h').value);
+    const vol = (Math.PI * ang * ang * h).toFixed(1);
+    document.getElementById('resG7Geo').innerHTML = `متمم: <b>${90 - ang}°</b> | مکمل: <b>${180 - ang}°</b><br>حجم استوانه (با r=${ang}): <b>${vol}</b>`;
+  }
+
+  function calcG7Extra() {
+    const a = Number(document.getElementById('g7powA').value);
+    const n = Number(document.getElementById('g7powN').value);
+    const nums = document.getElementById('g7stats').value.split(',').map(Number).filter(x => !isNaN(x));
+    const avg = nums.length ? (nums.reduce((s, x) => s + x, 0) / nums.length).toFixed(2) : 0;
+    document.getElementById('resG7Extra').innerHTML = `توان: <b>${Math.pow(a, n)}</b> | جذر(${Math.abs(a)}): <b>${Math.sqrt(Math.abs(a)).toFixed(2)}</b><br>میانگین: <b>${avg}</b>`;
+  }
+
+  function calcG8Pyth() {
+    const a = Number(document.getElementById('g8a').value);
+    const b = Number(document.getElementById('g8b').value);
+    const c = Math.sqrt(a * a + b * b).toFixed(2);
+    document.getElementById('resG8Pyth').innerHTML = `وتر: <b>${c}</b> | مساحت مثلث: <b>${(a * b / 2).toFixed(2)}</b>`;
+  }
+
+  function calcG8Poly() {
+    const n = Number(document.getElementById('g8n').value);
+    if (n < 3) return;
+    const sum = (n - 2) * 180;
+    const diag = (n * (n - 3)) / 2;
+    document.getElementById('resG8Poly').innerHTML = `مجموع داخلی: <b>${sum}°</b> | هر زاویه منتظم: <b>${(sum / n).toFixed(1)}°</b><br>تعداد قطرها: <b>${diag}</b>`;
+  }
+
+  function calcG8Circle() {
+    const r = Number(document.getElementById('g8r').value);
+    const deg = Number(document.getElementById('g8deg').value);
+    const arc = (2 * Math.PI * r * deg / 360).toFixed(2);
+    const area = (Math.PI * r * r * deg / 360).toFixed(2);
+    document.getElementById('resG8Circle').innerHTML = `طول کمان: <b>${arc}</b> | مساحت قطاع: <b>${area}</b>`;
+  }
+
+  function calcG8Prob() {
+    const f1 = document.getElementById('g8f1').value.split('/').map(Number);
+    const f2 = document.getElementById('g8f2').value.split('/').map(Number);
+    if (f1.length === 2 && f2.length === 2 && f1[1] && f2[1]) {
+      const num = f1[0] * f2[1] + f2[0] * f1[1];
+      const den = f1[1] * f2[1];
+      const g = gcd(num, den);
+      const d1 = Math.floor(Math.random() * 6) + 1;
+      const d2 = Math.floor(Math.random() * 6) + 1;
+      document.getElementById('resG8Prob').innerHTML = `جمع ساده: <b>${num / g}/${den / g}</b><br>پرتاب دو تاس: <b>(${d1}, ${d2})</b> جمع: <b>${d1 + d2}</b>`;
+    }
+  }
+
+  function calcG9Sets() {
+    const A = [...new Set(document.getElementById('g9A').value.split(',').map(s => s.trim()).filter(Boolean))];
+    const B = [...new Set(document.getElementById('g9B').value.split(',').map(s => s.trim()).filter(Boolean))];
+    const union = [...new Set([...A, ...B])];
+    const inter = A.filter(x => B.includes(x));
+    const diff = A.filter(x => !B.includes(x));
+    document.getElementById('resG9Sets').innerHTML = `A ∪ B = {${union.join(', ')}}<br>A ∩ B = {${inter.join(', ')}}<br>A - B = {${diff.join(', ')}}`;
+  }
+
+  function calcG9Quad() {
+    const a = Number(document.getElementById('g9qa').value);
+    const b = Number(document.getElementById('g9qb').value);
+    const c = Number(document.getElementById('g9qc').value);
+    const d = b * b - 4 * a * c;
+    if (a === 0) { document.getElementById('resG9Quad').innerText = 'a نباید صفر باشد.'; return; }
+    if (d > 0) document.getElementById('resG9Quad').innerHTML = `Δ = <b>${d}</b> | x₁ = <b>${((-b + Math.sqrt(d)) / (2 * a)).toFixed(2)}</b> , x₂ = <b>${((-b - Math.sqrt(d)) / (2 * a)).toFixed(2)}</b>`;
+    else if (d === 0) document.getElementById('resG9Quad').innerHTML = `Δ = 0 | ریشه مضاعف: <b>${(-b / (2 * a)).toFixed(2)}</b>`;
+    else document.getElementById('resG9Quad').innerHTML = `Δ = <b>${d}</b> | ریشه حقیقی ندارد.`;
+  }
+
+  function calcG9Vol() {
+    const r = Number(document.getElementById('g9r').value);
+    const h = Number(document.getElementById('g9h').value);
+    const sphereV = ((4 / 3) * Math.PI * r * r * r).toFixed(2);
+    const coneV = ((1 / 3) * Math.PI * r * r * h).toFixed(2);
+    document.getElementById('resG9Vol').innerHTML = `حجم کره: <b>${sphereV}</b> | حجم مخروط: <b>${coneV}</b>`;
+  }
+
+  function calcG9Id() {
+    const a = Number(document.getElementById('g9idA').value);
+    const b = Number(document.getElementById('g9idB').value);
+    document.getElementById('resG9Id').innerHTML = `(a+b)² = <b>${(a + b) ** 2}</b> | (a-b)² = <b>${(a - b) ** 2}</b> | a²-b² = <b>${a * a - b * b}</b>`;
+  }
+
+  // بانک کامل 100 سوال (25 هفتم + 25 هشتم + 25 نهم + 25 تیزهوشان)
+  const ALL_QUESTIONS = [
+    // --- پایه هفتم (25 سوال) ---
+    { level: "هفتم", topic: "معادله", q: "اگر مجموع سه عدد فرد متوالی 81 باشد، عدد میانی کدام است؟", options: ["25", "27", "29", "31"], ans: 1, explain: "81 ÷ 3 = 27." },
+    { level: "هفتم", topic: "اعداد اول", q: "کوچک‌ترین عدد اول دو رقمی کدام است؟", options: ["10", "11", "13", "17"], ans: 1, explain: "عدد 11 فقط بر 1 و خودش بخش‌پذیر است." },
+    { level: "هفتم", topic: "ب.م.م و ک.م.م", q: "ب.م.م دو عدد 18 و 24 چند است؟", options: ["3", "6", "12", "72"], ans: 1, explain: "بزرگ‌ترین شمارنده مشترک 6 است." },
+    { level: "هفتم", topic: "ب.م.م و ک.م.م", q: "ک.م.م دو عدد 6 و 8 چند است؟", options: ["12", "24", "48", "14"], ans: 1, explain: "کوچک‌ترین مضرب مشترک 24 است." },
+    { level: "هفتم", topic: "اعداد صحیح", q: "حاصل (-12) + (+19) - (-5) کدام است؟", options: ["2", "12", "-2", "14"], ans: 1, explain: "7 + 5 = 12." },
+    { level: "هفتم", topic: "اعداد صحیح", q: "حاصل (-4) × (-3) × (-2) چند است؟", options: ["24", "-24", "-9", "9"], ans: 1, explain: "سه علامت منفی می‌شود منفی: -24." },
+    { level: "هفتم", topic: "جبر", q: "در معادله 4x - 7 = 17 مقدار x چند است؟", options: ["5", "6", "7", "4"], ans: 1, explain: "4x = 24 پس x = 6." },
+    { level: "هفتم", topic: "جبر", q: "ساده‌شده عبارت 5x + 3y - 2x + y کدام است؟", options: ["3x + 4y", "7x + 2y", "3x + 2y", "7x + 4y"], ans: 0, explain: "(5-2)x + (3+1)y = 3x + 4y." },
+    { level: "هفتم", topic: "هندسه", q: "مکمل زاویه 65 درجه چند درجه است؟", options: ["25", "115", "125", "35"], ans: 1, explain: "180 - 65 = 115." },
+    { level: "هفتم", topic: "هندسه", q: "متمم زاویه 38 درجه چند درجه است؟", options: ["52", "62", "142", "42"], ans: 0, explain: "90 - 38 = 52." },
+    { level: "هفتم", topic: "هندسه", q: "مجموع زوایای داخلی یک مثلث چند درجه است؟", options: ["90", "180", "270", "360"], ans: 1, explain: "همیشه برابر 180 درجه است." },
+    { level: "هفتم", topic: "توان", q: "حاصل 2³ × 2⁴ کدام است؟", options: ["2¹²", "2⁷", "4⁷", "2¹"], ans: 1, explain: "توان‌ها جمع می‌شوند: 3 + 4 = 7." },
+    { level: "هفتم", topic: "توان", q: "حاصل (-3)² چند است؟", options: ["-9", "9", "-6", "6"], ans: 1, explain: "منفی در منفی می‌شود مثبت: 9." },
+    { level: "هفتم", topic: "جذر", q: "مقدار √144 کدام است؟", options: ["11", "12", "13", "14"], ans: 1, explain: "12 × 12 = 144." },
+    { level: "هفتم", topic: "حجم", q: "حجم مکعبی به ضلع 4 سانتی‌متر چند است؟", options: ["16", "48", "64", "96"], ans: 2, explain: "4 × 4 × 4 = 64." },
+    { level: "هفتم", topic: "مساحت", q: "مساحت مثلثی به قاعده 10 و ارتفاع 7 کدام است؟", options: ["70", "35", "17", "24"], ans: 1, explain: "(10 × 7) ÷ 2 = 35." },
+    { level: "هفتم", topic: "آمار", q: "میانگین اعداد 12، 15 و 18 چند است؟", options: ["14", "15", "16", "17"], ans: 1, explain: "(12 + 15 + 18) ÷ 3 = 15." },
+    { level: "هفتم", topic: "احتمال", q: "احتمال رو آمدن در پرتاب یک سکه سالم چقدر است؟", options: ["1/4", "1/2", "1", "0"], ans: 1, explain: "1 حالت از 2 حالت ممکن." },
+    { level: "هفتم", topic: "بردار", q: "مجموع دو بردار [2, -3] و [-1, 5] کدام است؟", options: ["[1, 2]", "[3, 2]", "[1, -8]", "[-3, 8]"], ans: 0, explain: "[2-1, -3+5] = [1, 2]." },
+    { level: "هفتم", topic: "اعداد اول", q: "کدام عدد زیر اول است؟", options: ["21", "27", "29", "33"], ans: 2, explain: "29 هیچ شمارنده غیراز 1 و خودش ندارد." },
+    { level: "هفتم", topic: "راهبرد", q: "مجموع اعداد 1 تا 10 چند است؟", options: ["45", "50", "55", "60"], ans: 2, explain: "(10 × 11) ÷ 2 = 55." },
+    { level: "هفتم", topic: "اعداد صحیح", q: "قرینه قرینه عدد -8 کدام است؟", options: ["8", "-8", "0", "16"], ans: 1, explain: "قرینه قرینه هر عدد برابر خودش است." },
+    { level: "هفتم", topic: "حجم", q: "اگر شعاع استوانه‌ای 1 و ارتفاع آن 5 باشد، حجمش تقریباً چند است؟", options: ["15.7", "10", "31.4", "5"], ans: 0, explain: "π × 1² × 5 ≈ 15.7." },
+    { level: "هفتم", topic: "الگو", q: "جمله دهم الگوی 3n + 1 کدام است؟", options: ["30", "31", "29", "33"], ans: 1, explain: "3(10) + 1 = 31." },
+    { level: "هفتم", topic: "معادله", q: "اگر دو برابر عددی منهای 3 برابر 11 شود، آن عدد چیست؟", options: ["4", "6", "7", "8"], ans: 2, explain: "2x = 14 پس x = 7." },
+
+    // --- پایه هشتم (25 سوال) ---
+    { level: "هشتم", topic: "فیثاغورس", q: "اگر اضلاع قائمه مثلثی 5 و 12 باشند، وتر چند است؟", options: ["11", "13", "14", "15"], ans: 1, explain: "25 + 144 = 169 پس وتر 13 است." },
+    { level: "هشتم", topic: "فیثاغورس", q: "در مثلث قائم‌الزاویه با وتر 10 و یک ضلع 6، ضلع دیگر چند است؟", options: ["4", "7", "8", "9"], ans: 2, explain: "100 - 36 = 64 پس ضلع دیگر 8 است." },
+    { level: "هشتم", topic: "چندضلعی", q: "مجموع زوایای داخلی یک 6-ضلعی چند درجه است؟", options: ["540", "720", "900", "1080"], ans: 1, explain: "(6 - 2) × 180 = 720." },
+    { level: "هشتم", topic: "چندضلعی", q: "اندازه هر زاویه داخلی 5-ضلعی منتظم چند است؟", options: ["108", "120", "135", "90"], ans: 0, explain: "540 ÷ 5 = 108 درجه." },
+    { level: "هشتم", topic: "چندضلعی", q: "یک 4-ضلعی چند قطر دارد؟", options: ["1", "2", "3", "4"], ans: 1, explain: "4×(4-3) ÷ 2 = 2." },
+    { level: "هشتم", topic: "زاویه خارجی", q: "مجموع زوایای خارجی هر چندضلعی محدب چند درجه است؟", options: ["180", "360", "540", "بستگی به n دارد"], ans: 1, explain: "همیشه ثابت و برابر 360 درجه است." },
+    { level: "هشتم", topic: "اعداد گویا", q: "حاصل 2/3 + 1/6 کدام است؟", options: ["3/9", "5/6", "1/2", "3/6"], ans: 1, explain: "4/6 + 1/6 = 5/6." },
+    { level: "هشتم", topic: "اعداد گویا", q: "معکوس عدد -3/4 کدام است؟", options: ["4/3", "-4/3", "3/4", "0"], ans: 1, explain: "جای صورت و مخرج عوض می‌شود: -4/3." },
+    { level: "هشتم", topic: "آمار و احتمال", q: "در پرتاب دو تاس، احتمال اینکه مجموع دو عدد 7 باشد چقدر است؟", options: ["1/6", "1/12", "5/36", "7/36"], ans: 0, explain: "6 حالت از 36 حالت یعنی 1/6." },
+    { level: "هشتم", topic: "آمار و احتمال", q: "در پرتاب یک تاس، احتمال آمدن عدد اول چقدر است؟", options: ["1/2", "1/3", "2/3", "1/6"], ans: 0, explain: "اعداد اول تاس: 2، 3، 5 (سه حالت از شش حالت)." },
+    { level: "هشتم", topic: "جبر", q: "مقدار عددی 2x² - 3x به ازای x = 3 چند است؟", options: ["9", "12", "15", "6"], ans: 0, explain: "18 - 9 = 9." },
+    { level: "هشتم", topic: "معادله", q: "در معادله 3(x - 2) = 15 مقدار x کدام است؟", options: ["5", "6", "7", "8"], ans: 2, explain: "x - 2 = 5 پس x = 7." },
+    { level: "هشتم", topic: "دایره", q: "محیط دایره‌ای به شعاع 5 (با π ≈ 3.14) چقدر است؟", options: ["15.7", "31.4", "78.5", "25"], ans: 1, explain: "2 × 3.14 × 5 = 31.4." },
+    { level: "هشتم", topic: "دایره", q: "طول کمان مقابل به زاویه 90 درجه در دایره‌ای به محیط 40 چند است؟", options: ["10", "20", "15", "5"], ans: 0, explain: "یک چهارم محیط برابر 10 است." },
+    { level: "هشتم", topic: "توان", q: "حاصل (2³)² کدام است؟", options: ["2⁵", "2⁶", "4⁵", "2⁹"], ans: 1, explain: "توان‌ها در هم ضرب می‌شوند: 6." },
+    { level: "هشتم", topic: "جذر", q: "عدد √50 بین کدام دو عدد صحیح متوالی است؟", options: ["6 و 7", "7 و 8", "8 و 9", "5 و 6"], ans: 1, explain: "49 < 50 < 64." },
+    { level: "هشتم", topic: "خطوط موازی", q: "اگر دو خط موازی توسط مورب قطع شوند، دو زاویه متبادل داخلی چه رابطه‌ای دارند؟", options: ["مکمل", "متمم", "برابر", "عمود"], ans: 2, explain: "همیشه با هم برابرند." },
+    { level: "هشتم", topic: "تقارن", q: "مربع چند محور تقارن دارد؟", options: ["2", "4", "6", "8"], ans: 1, explain: "2 عمودمنصف و 2 قطر." },
+    { level: "هشتم", topic: "اعداد اول", q: "تعداد اعداد اول کمتر از 20 چند تا است؟", options: ["7", "8", "9", "10"], ans: 1, explain: "2، 3، 5، 7، 11، 13، 17، 19." },
+    { level: "هشتم", topic: "بردار", q: "اگر بردار a = [3, 4] باشد، طول بردار a چقدر است؟", options: ["5", "7", "6", "4"], ans: 0, explain: "با فیثاغورس: √(9+16) = 5." },
+    { level: "هشتم", topic: "زاویه مرکزی", q: "اگر کمانی 120 درجه باشد، زاویه مرکزی روبه‌رویش چند درجه است؟", options: ["60", "120", "240", "180"], ans: 1, explain: "زاویه مرکزی برابر کمان روبه‌رویش است." },
+    { level: "هشتم", topic: "مختصات", q: "نقطه (-3, 4) در کدام ناحیه مختصات است؟", options: ["اول", "دوم", "سوم", "چهارم"], ans: 1, explain: "x منفی و y مثبت: ناحیه دوم." },
+    { level: "هشتم", topic: "تقسیم‌پذیری", q: "عددی بر 6 بخش‌پذیر است که هم بر 2 و هم بر ... بخش‌پذیر باشد:", options: ["3", "4", "5", "9"], ans: 0, explain: "2 و 3 نسبت به هم اول‌اند." },
+    { level: "هشتم", topic: "احتمال", q: "از کیسه‌ای با 3 مهره قرمز و 5 مهره آبی، احتمال برداشتن مهره قرمز کدام است؟", options: ["3/5", "3/8", "5/8", "1/2"], ans: 1, explain: "3 از مجموع 8 مهره." },
+    { level: "هشتم", topic: "توان", q: "حاصل 5⁰ + 3⁰ چند است؟", options: ["0", "1", "2", "8"], ans: 2, explain: "هر عدد غیرصفر به توان صفر برابر 1 است." },
+
+    // --- پایه نهم (25 سوال) ---
+    { level: "نهم", topic: "مجموعه‌ها", q: "اگر A زیرمجموعه B باشد، A ∩ B کدام است؟", options: ["A", "B", "تهی", "B - A"], ans: 0, explain: "اشتراک با زیرمجموعه برابر خود زیرمجموعه است." },
+    { level: "نهم", topic: "مجموعه‌ها", q: "تعداد زیرمجموعه‌های یک مجموعه 3 عضوی چند است؟", options: ["3", "6", "8", "9"], ans: 2, explain: "2³ = 8." },
+    { level: "نهم", topic: "مجموعه‌ها", q: "اگر A = {1,2,3} و B = {2,3,4} باشد، A - B چیست؟", options: ["{1}", "{4}", "{2,3}", "{1,4}"], ans: 0, explain: "عضوی که در A هست ولی در B نیست." },
+    { level: "نهم", topic: "اعداد حقیقی", q: "کدام عدد زیر گنگ است؟", options: ["√16", "0.25", "√5", "3/7"], ans: 2, explain: "رادیکال 5 جذر کامل ندارد." },
+    { level: "نهم", topic: "قدرمطلق", q: "حاصل |2 - √5| کدام است؟", options: ["2 - √5", "√5 - 2", "0", "√5 + 2"], ans: 1, explain: "چون √5 > 2 است قرینه بیرون می‌آید." },
+    { level: "نهم", topic: "اتحادها", q: "اگر x + 1/x = 4 باشد، x² + 1/x² چند است؟", options: ["16", "14", "18", "12"], ans: 1, explain: "16 - 2 = 14." },
+    { level: "نهم", topic: "اتحادها", q: "تجزیه عبارت x² - 9 کدام است؟", options: ["(x-3)²", "(x-3)(x+3)", "(x+3)²", "x(x-9)"], ans: 1, explain: "اتحاد مزدوج." },
+    { level: "نهم", topic: "اتحادها", q: "حاصل (2a + 3)² کدام است؟", options: ["4a² + 9", "4a² + 12a + 9", "2a² + 6a + 9", "4a² + 6a + 9"], ans: 1, explain: "اتحاد مربع دو جمله‌ای." },
+    { level: "نهم", topic: "معادله خط", q: "شیب خط y = -3x + 5 کدام است؟", options: ["5", "3", "-3", "-5"], ans: 2, explain: "ضریب x در شکل استاندارد شیب است." },
+    { level: "نهم", topic: "معادله خط", q: "عرض از مبدا خط 2y = 4x + 8 کدام است؟", options: ["8", "4", "2", "-4"], ans: 1, explain: "با تقسیم بر 2: y = 2x + 4." },
+    { level: "نهم", topic: "معادله درجه ۲", q: "دلتای معادله x² - 4x + 4 = 0 چند است؟", options: ["0", "4", "16", "-4"], ans: 0, explain: "16 - 16 = 0." },
+    { level: "نهم", topic: "معادله درجه ۲", q: "ریشه‌های معادله x² - 5x + 6 = 0 کدامند؟", options: ["2 و 3", "-2 و -3", "1 و 6", "-1 و 6"], ans: 0, explain: "(x - 2)(x - 3) = 0." },
+    { level: "نهم", topic: "تالس و تشابه", q: "اگر نسبت تشابه دو مثلث 2 به 3 باشد، نسبت مساحت آن‌ها چیست؟", options: ["2 به 3", "4 به 9", "8 به 27", "1 به 2"], ans: 1, explain: "نسبت مساحت‌ها برابر مجذور نسبت تشابه است." },
+    { level: "نهم", topic: "حجم کره", q: "فرمول حجم کره به شعاع R کدام است؟", options: ["4πR²", "4/3 πR³", "πR³", "1/3 πR²h"], ans: 1, explain: "حجم کره برابر (4/3)πR³ است." },
+    { level: "نهم", topic: "حجم مخروط", q: "نسبت حجم مخروط به استوانه هم‌قاعده و هم‌ارتفاع چیست؟", options: ["1/2", "1/3", "2/3", "1/4"], ans: 1, explain: "یک سوم استوانه است." },
+    { level: "نهم", topic: "عبارت گویا", q: "عبارت (x + 2) / (x - 5) به ازای چه عددی تعریف نشده است؟", options: ["-2", "2", "5", "-5"], ans: 2, explain: "وقتی مخرج صفر شود یعنی x = 5." },
+    { level: "نهم", topic: "نماد علمی", q: "نماد علمی عدد 45000 کدام است؟", options: ["45 × 10³", "4.5 × 10⁴", "0.45 × 10⁵", "4.5 × 10³"], ans: 1, explain: "ضریب باید بین 1 و 10 باشد." },
+    { level: "نهم", topic: "ریشه‌گیری", q: "حاصل ∛27 + √16 کدام است؟", options: ["5", "6", "7", "8"], ans: 2, explain: "3 + 4 = 7." },
+    { level: "نهم", topic: "خطوط موازی", q: "دو خط y = 2x + 1 و y = 2x - 4 چه وضعیتی دارند؟", options: ["متقاطع", "عمود", "موازی", "منطبق"], ans: 2, explain: "شیب برابر و عرض از مبدا متفاوت." },
+    { level: "نهم", topic: "اتحاد", q: "حاصل (x + 2)(x + 5) کدام است؟", options: ["x² + 7x + 10", "x² + 10x + 7", "x² + 7x + 7", "x² + 3x + 10"], ans: 0, explain: "اتحاد جمله مشترک." },
+    { level: "نهم", topic: "مجموعه‌ها", q: "تعداد اعضای مجموعه تهی (∅) چند است؟", options: ["0", "1", "بی‌نهایت", "2"], ans: 0, explain: "تهی هیچ عضوی ندارد." },
+    { level: "نهم", topic: "توان", q: "حاصل (1/2)⁻³ چند است؟", options: ["-8", "8", "1/8", "-1/8"], ans: 1, explain: "معکوس به توان مثبت 3 برابر 8 است." },
+    { level: "نهم", topic: "تشابه", q: "هر دو مثلث ... همیشه با هم متشابهند:", options: ["متساوی‌الساقین", "قائم‌الزاویه", "متساوی‌الاضلاع", "مختلف‌الاضلاع"], ans: 2, explain: "همه زوایایشان 60 درجه است." },
+    { level: "نهم", topic: "دستگاه معادله", q: "اگر x + y = 7 و x - y = 3 باشد، x چند است؟", options: ["2", "4", "5", "6"], ans: 2, explain: "2x = 10 پس x = 5." },
+    { level: "نهم", topic: "مساحت کره", q: "مساحت کره به شعاع 1 چند است؟", options: ["π", "2π", "4π", "4/3π"], ans: 2, explain: "4πR² = 4π." },
+
+    // --- تیزهوشان و المپیاد پیشرفته (25 سوال) ---
+    { level: "تیزهوشان", topic: "نظریه اعداد", q: "باقی‌مانده تقسیم 2¹⁰⁰ بر 3 کدام است؟", options: ["0", "1", "2", "3"], ans: 1, explain: "توان‌های زوج 2 بر 3 باقی‌مانده 1 دارند." },
+    { level: "تیزهوشان", topic: "ترکیبیات", q: "در یک مهمانی 10 نفر هر کدام با بقیه یک بار دست می‌دهند. چند دست‌دادن انجام می‌شود؟", options: ["90", "45", "50", "100"], ans: 1, explain: "ترکیب 2 از 10 برابر 45 است." },
+    { level: "تیزهوشان", topic: "هندسه پیشرفته", q: "مجموع زوایای داخلی یک 12-ضلعی منتظم چند درجه است؟", options: ["1440", "1620", "1800", "1980"], ans: 2, explain: "10 × 180 = 1800." },
+    { level: "تیزهوشان", topic: "نظریه اعداد", q: "رقم یکان عدد 3⁴³ کدام است؟", options: ["1", "3", "7", "9"], ans: 2, explain: "دوره رقم یکان توان‌های 3 چهار تایی است: 43 = 4×10 + 3 پس 3³ → 7." },
+    { level: "تیزهوشان", topic: "نظریه اعداد", q: "عدد 10! چند صفر در انتهای خود دارد؟", options: ["1", "2", "3", "4"], ans: 1, explain: "تعداد عامل‌های 5 در 10! برابر 2 است (5 و 10)." },
+    { level: "تیزهوشان", topic: "ترکیبیات", q: "به چند طریق می‌توان 4 کتاب مختلف را در یک قفسه چید؟", options: ["12", "16", "24", "48"], ans: 2, explain: "4! = 4 × 3 × 2 × 1 = 24." },
+    { level: "تیزهوشان", topic: "جبر پیشرفته", q: "اگر x + y = 5 و xy = 6 باشد، x³ + y³ چند است؟", options: ["35", "45", "55", "65"], ans: 0, explain: "اعداد 2 و 3 هستند: 8 + 27 = 35." },
+    { level: "تیزهوشان", topic: "هندسه پیشرفته", q: "مساحت مثلثی به اضلاع 5، 5 و 6 با فرمول هرون چند است؟", options: ["12", "15", "18", "24"], ans: 0, explain: "s = 8 پس √(8×3×3×2) = √144 = 12." },
+    { level: "تیزهوشان", topic: "نظریه اعداد", q: "مجموع همه شمارنده‌های مثبت عدد 12 چند است؟", options: ["18", "24", "28", "32"], ans: 2, explain: "1 + 2 + 3 + 4 + 6 + 12 = 28." },
+    { level: "تیزهوشان", topic: "نظریه اعداد", q: "تعداد شمارنده‌های مثبت عدد 36 چند است؟", options: ["6", "8", "9", "10"], ans: 2, explain: "36 = 2²×3² پس (2+1)(2+1) = 9." },
+    { level: "تیزهوشان", topic: "هوش ریاضی", q: "اگر 5 گربه در 5 دقیقه 5 موش بگیرند، 10 گربه در 10 دقیقه چند موش می‌گیرند؟", options: ["10", "20", "15", "25"], ans: 1, explain: "هر گربه در 5 دقیقه 1 موش، پس در 10 دقیقه 2 موش؛ 10×2 = 20." },
+    { level: "تیزهوشان", topic: "هندسه پیشرفته", q: "در یک مثلث قائم‌الزاویه با اضلاع قائمه 6 و 8، ارتفاع وارد بر وتر چند است؟", options: ["4.8", "5", "4.2", "5.5"], ans: 0, explain: "(6 × 8) ÷ 10 = 4.8." },
+    { level: "تیزهوشان", topic: "نامساوی", q: "کمترین مقدار عبارت x + 1/x برای x > 0 کدام است؟", options: ["1", "2", "3", "0"], ans: 1, explain: "با نامساوی AM-GM همیشه ≥ 2 است." },
+    { level: "تیزهوشان", topic: "نظریه اعداد", q: "کدام عدد مربع کامل است؟", options: ["1234567", "1024", "2023", "500"], ans: 1, explain: "1024 = 32²." },
+    { level: "تیزهوشان", topic: "ترکیبیات", q: "یک 10-ضلعی محدب چند قطر دارد؟", options: ["35", "40", "45", "30"], ans: 0, explain: "10 × 7 ÷ 2 = 35." },
+    { level: "تیزهوشان", topic: "جبر پیشرفته", q: "اگر a² - b² = 21 و a + b = 7 باشد، مقدار a کدام است؟", options: ["3", "4", "5", "6"], ans: 2, explain: "a - b = 3 و a + b = 7 پس a = 5." },
+    { level: "تیزهوشان", topic: "ساعت", q: "زاویه بین دو عقربه ساعت در ساعت 3:00 چند درجه است؟", options: ["60", "90", "120", "75"], ans: 1, explain: "هر ساعت 30 درجه پس 3 × 30 = 90." },
+    { level: "تیزهوشان", topic: "ساعت", q: "زاویه کوچک‌تر دو عقربه در ساعت 2:30 چند درجه است؟", options: ["90", "105", "115", "120"], ans: 1, explain: "|30×2 - 5.5×30| = |60 - 165| = 105." },
+    { level: "تیزهوشان", topic: "الگو", q: "جمله بعدی دنباله 1، 1، 2، 3، 5، 8، 13 کدام است؟", options: ["18", "20", "21", "22"], ans: 2, explain: "فیبوناچی: 8 + 13 = 21." },
+    { level: "تیزهوشان", topic: "مجموعه‌ها", q: "در کلاسی 30 نفره، 20 نفر فوتبال و 15 نفر والیبال بازی می‌کنند. حداقل چند نفر هر دو را بازی می‌کنند؟", options: ["0", "5", "10", "15"], ans: 1, explain: "20 + 15 - 30 = 5." },
+    { level: "تیزهوشان", topic: "اصل لانه‌کبوتری", q: "در یک کیسه 3 رنگ جوراب هست. حداقل چند جوراب برداریم تا مطمئن شویم یک جفت هم‌رنگ داریم؟", options: ["3", "4", "5", "6"], ans: 1, explain: "با اصل لانه‌کبوتری: 3 + 1 = 4." },
+    { level: "تیزهوشان", topic: "نظریه اعداد", q: "باقی‌مانده تقسیم 123456789 بر 9 کدام است؟", options: ["0", "1", "3", "6"], ans: 0, explain: "مجموع ارقام 45 است که بر 9 بخش‌پذیر است." },
+    { level: "تیزهوشان", topic: "احتمال", q: "در پرتاب 3 سکه، احتمال اینکه دقیقاً دو تا رو بیاید چقدر است؟", options: ["1/8", "3/8", "1/2", "5/8"], ans: 1, explain: "3 حالت از 8 حالت ممکن." },
+    { level: "تیزهوشان", topic: "هندسه", q: "اگر دو ضلع مثلث 4 و 9 باشند، ضلع سوم نمی‌تواند کدام باشد؟", options: ["6", "8", "10", "13"], ans: 3, explain: "نامساوی مثلثی: 5 < c < 13." },
+    { level: "تیزهوشان", topic: "جبر", q: "مجموع اعداد زوج از 2 تا 100 چند است؟", options: ["2500", "2550", "5050", "2450"], ans: 1, explain: "2 × (50 × 51 ÷ 2) = 2550." }
+  ];
+
+  let activeQuestions = [...ALL_QUESTIONS];
+  let qIndex = 0;
+  let answered = false;
+
+  function loadQuestions() {
+    const lvl = document.getElementById('levelFilter').value;
+    activeQuestions = lvl === 'همه' ? [...ALL_QUESTIONS] : ALL_QUESTIONS.filter(q => q.level === lvl);
+    qIndex = 0;
+    renderQuestion();
+  }
+
+  function shuffleQuestions() {
+    activeQuestions.sort(() => Math.random() - 0.5);
+    qIndex = 0;
+    renderQuestion();
+    showToast('سوالات به صورت تصادفی مرتب شدند!');
+  }
+
+  function renderQuestion() {
+    answered = false;
+    document.getElementById('quizFeedback').innerHTML = '';
+    const total = activeQuestions.length;
+    const pct = total ? ((qIndex + 1) / total) * 100 : 0;
+    document.getElementById('qProgress').style.width = `${pct}%`;
+
+    const q = activeQuestions[qIndex];
+    let html = `<span class="tag">${q.level} • ${q.topic} | سوال ${qIndex + 1} از ${total}</span>`;
+    html += `<p style="font-size:1.08rem;margin:10px 0;"><b>${q.q}</b></p>`;
+    q.options.forEach((opt, i) => {
+      html += `<button class="quiz-opt" onclick="checkAns(${i}, this)">${opt}</button>`;
+    });
+    document.getElementById('quizBox').innerHTML = html;
+  }
+
+  function checkAns(i, btn) {
+    if (answered) return;
+    answered = true;
+    const q = activeQuestions[qIndex];
+    const allBtns = document.querySelectorAll('.quiz-opt');
+    if (i === q.ans) {
+      btn.classList.add('correct');
+      streak++;
+      const bonus = q.level === 'تیزهوشان' ? 35 : 20;
+      addXP(bonus);
+      document.getElementById('quizFeedback').innerHTML = `<div class="res">🎉 آفرین! (+${bonus} XP)<br>${q.explain}</div>`;
+    } else {
+      btn.classList.add('wrong');
+      allBtns[q.ans].classList.add('correct');
+      streak = 0;
+      updateStatsUI();
+      document.getElementById('quizFeedback').innerHTML = `<div class="res" style="border-color:var(--danger);background:rgba(239,68,68,0.16);">❌ ${q.explain}</div>`;
+    }
+  }
+
+  function nextQuestion() { if (!activeQuestions.length) return; qIndex = (qIndex + 1) % activeQuestions.length; renderQuestion(); }
+  function prevQuestion() { if (!activeQuestions.length) return; qIndex = (qIndex - 1 + activeQuestions.length) % activeQuestions.length; renderQuestion(); }
+
+  // لیدربورد لوکال
+  function getBoard() {
+    try {
+      const s = localStorage.getItem('math_board_saeed');
+      if (s) return JSON.parse(s);
+    } catch {}
+    localStorage.setItem('math_board_saeed', JSON.stringify(DEFAULT_BOARD));
+    return [...DEFAULT_BOARD];
+  }
+
+  function renderLeaderboard() {
+    const data = getBoard().sort((a, b) => b.xp - a.xp);
+    document.getElementById('boardBody').innerHTML = data.map((r, i) =>
+      `<tr><td>${i + 1}</td><td>${r.name}</td><td>${r.grade}</td><td><b>${r.xp}</b></td><td>${r.date}</td></tr>`
+    ).join('');
+  }
+
+  function submitScore() {
+    const name = document.getElementById('playerName').value.trim();
+    const grade = document.getElementById('playerGrade').value;
+    if (!name) { showToast('نام خود را وارد کنید.'); return; }
+    if (xp <= 0) { showToast('اول چند سوال حل کنید تا امتیاز XP بگیرید!'); return; }
+    const board = getBoard();
+    const today = new Date().toLocaleDateString('fa-IR');
+    const found = board.find(x => x.name === name);
+    if (found) { if (xp > found.xp) { found.xp = xp; found.grade = grade; found.date = today; } }
+    else { board.push({ name, grade, xp, date: today }); }
+    localStorage.setItem('math_board_saeed', JSON.stringify(board));
+    renderLeaderboard();
+    showToast('امتیاز شما ثبت شد!');
+  }
+
+  function exportReport() {
+    const report = {
+      creator: "سعید اعرابیان",
+      school: "دبیرستان متوسطه اول انرژی اتمی بندرعباس",
+      xp,
+      date: new Date().toLocaleDateString('fa-IR')
+    };
+    const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'math-report.json';
+    a.click();
+    showToast('کارنامه JSON دانلود شد.');
+  }
+
+  // آزمایشگاه سه‌بعدی با ۴ شکل هندسی
+  const canvas = document.getElementById('canvas3d');
+  const ctx = canvas.getContext('2d');
+  let ax = 0.5, ay = 0.6, drag = false, lx = 0, ly = 0, currentShape = 'cube';
+
+  const SHAPES = {
+    cube: {
+      pts: [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],
+      edges: [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]],
+      info: '<b>مکعب:</b> ۶ وجه مربع، ۱۲ یال، ۸ رأس | حجم: <b>a³</b> | مساحت کل: <b>6a²</b>'
+    },
+    pyramid: {
+      pts: [[-1,1,-1],[1,1,-1],[1,1,1],[-1,1,1],[0,-1.3,0]],
+      edges: [[0,1],[1,2],[2,3],[3,0],[0,4],[1,4],[2,4],[3,4]],
+      info: '<b>هرم مربع‌القاعده:</b> ۵ وجه، ۸ یال، ۵ رأس | حجم: <b>⅓ × Sقاعده × h</b>'
+    },
+    prism: {
+      pts: [[-1,1,-1],[1,1,-1],[0,-1,-1],[-1,1,1],[1,1,1],[0,-1,1]],
+      edges: [[0,1],[1,2],[2,0],[3,4],[4,5],[5,3],[0,3],[1,4],[2,5]],
+      info: '<b>منشور مثلثی:</b> ۵ وجه، ۹ یال، ۶ رأس | حجم: <b>Sقاعده × h</b>'
+    },
+    octa: {
+      pts: [[1.3,0,0],[-1.3,0,0],[0,1.3,0],[0,-1.3,0],[0,0,1.3],[0,0,-1.3]],
+      edges: [[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[4,3],[3,5],[5,2]],
+      info: '<b>هشت‌وجهی منتظم:</b> ۸ وجه مثلثی، ۱۲ یال، ۶ رأس | حجم: <b>(√2/3)a³</b>'
+    }
+  };
+
+  function setShape(type, btn) {
+    currentShape = type;
+    btn.parentElement.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('shapeInfo').innerHTML = SHAPES[type].info;
+    drawShape();
+  }
+
+  function resizeCanvas() {
+    const r = canvas.parentElement.getBoundingClientRect();
+    canvas.width = Math.max(280, r.width);
+    canvas.height = Math.max(240, r.height);
+  }
+
+  function drawShape() {
+    if (!canvas.width || !canvas.height) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const sh = SHAPES[currentShape];
+    const scaleBase = Math.min(canvas.width, canvas.height) * 0.78;
+    const proj = sh.pts.map(([x, y, z]) => {
+      const x1 = x * Math.cos(ay) - z * Math.sin(ay);
+      const z1 = z * Math.cos(ay) + x * Math.sin(ay);
+      const y1 = y * Math.cos(ax) - z1 * Math.sin(ax);
+      const z2 = z1 * Math.cos(ax) + y * Math.sin(ax);
+      const sc = scaleBase / (z2 + 4.2);
+      return [canvas.width / 2 + x1 * sc, canvas.height / 2 + y1 * sc];
+    });
+    ctx.strokeStyle = '#ff8c1a';
+    ctx.lineWidth = 3;
+    ctx.shadowColor = '#ff6b00';
+    ctx.shadowBlur = 14;
+    sh.edges.forEach(([a, b]) => {
+      ctx.beginPath();
+      ctx.moveTo(proj[a][0], proj[a][1]);
+      ctx.lineTo(proj[b][0], proj[b][1]);
+      ctx.stroke();
+    });
+    ctx.fillStyle = '#38bdf8';
+    ctx.shadowColor = '#38bdf8';
+    ctx.shadowBlur = 10;
+    proj.forEach(([px, py]) => {
+      ctx.beginPath();
+      ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.shadowBlur = 0;
+  }
+
+  canvas.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; ly = e.clientY; });
+  window.addEventListener('pointerup', () => drag = false);
+  window.addEventListener('pointermove', e => {
+    if (!drag) return;
+    ay += (e.clientX - lx) * 0.012;
+    ax += (e.clientY - ly) * 0.012;
+    lx = e.clientX; ly = e.clientY;
+    drawShape();
+  });
+
+  window.addEventListener('resize', () => {
+    if (document.getElementById('lab3d').classList.contains('active')) { resizeCanvas(); drawShape(); }
+  });
+
+  window.onload = function () {
+    calcG7Gcd(); calcG7Eq(); calcG7Geo(); calcG7Extra();
+    calcG8Pyth(); calcG8Poly(); calcG8Circle(); calcG8Prob();
+    calcG9Sets(); calcG9Quad(); calcG9Vol(); calcG9Id();
+    loadQuestions();
+    renderLeaderboard();
+    resizeCanvas();
+    drawShape();
+  };
+</script>
+</body>
+</html>
